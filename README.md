@@ -7,9 +7,9 @@ Instead of piecing together stale web snippets across portal tabs, Claude querie
 ## Why use Addie in Claude
 
 - **Relevance-based search ranking:** Addie's search ranking is not influenced by advertising spend from agents or vendors.
-- **Search by exact physical criteria *and* how a home looks:** Enforce hard constraints that portals scatter or hide — suburb, postcode, region, radius or polygon, AUD budget, bedrooms, bathrooms, parking, land size, building coverage, pre-market status, street frontage direction, corner lot, rear access, and aerial-detected pool or solar — then rank results by a plain-English visual description such as *"mid-century brick with clerestory windows"*. Filters are never silently relaxed.
+- **Search by exact physical criteria, walkability/commute access *and* how a home looks:** Enforce hard constraints that portals scatter or hide — suburb, postcode, region, radius, polygon or viewport, walking-distance proximity (beach, train station, park, school, ferry, shops — combinable), address-level walking/commute/lifestyle access (`placeCriteria`), typical-traffic travel-time boundaries (`commute`, linked account), AUD budget, bedrooms, bathrooms, parking, land size, building coverage, pre-market status, street frontage direction, corner lot, rear access, aerial-detected pool or solar (including exclusions), and agency slugs — then rank results by a plain-English visual or combined photo-and-description query such as *"mid-century brick with clerestory windows"* or *"hydronic heating and double glazing"*. Filters are never silently relaxed.
 - **Run instant due diligence on any address or pasted Addie link:** Paste shared Addie URLs or Australian street addresses (including homes not currently listed) to compare up to eight properties side by side with descriptions, land and building sizes, floor plans, upcoming auction dates and venues, photos, agent contacts, and dated sales, asking-price reduction, withdrawal and rental history.
-- **Ground suburb and investment analysis in dated evidence:** Compare up to five suburbs, postcodes, LGAs, SA2–SA4 regions, cities or states across 23 sale, rental and inventory metrics (median price, price per square metre, days on market, 12-month price change, price-reduction share, median rent, bond turnover, months of supply and absorption rate) plus aggregate economic, employment, income, crime, rent, yield and occupancy context.
+- **Ground suburb and investment analysis in dated evidence:** Compare up to five suburbs, postcodes, LGAs, SA2–SA4 regions, cities or states across 12 live sale, inventory and state-published rental metrics (median and average price, price per square metre, sales volume, total value, median days on market, 12-month price change, active inventory, absorption rate, months of supply, plus median rent in QLD, SA and VIC and new bonds in SA) plus aggregate economic, employment, income, crime, rent, yield and occupancy context.
 - **Screen development sites and build development reports (linked account):** Run Addie Site Finder planning screening across suburbs, postcodes or councils for subdivision, rear dual occupancy, duplex, townhouse or apartment potential (previewing candidate counts and daily allowances before starting), inspect deciding planning controls on any analysed parcel, and build shareable development reports.
 - **Move from chat straight into action (linked account):** Save a researched brief as a live Addie alert, triage newly matched homes and price drops since your last visit, maintain watchlists and upcoming inspection/auction schedules, and check or send approved agent messages — under four independent permissions you control in Addie settings.
 
@@ -26,8 +26,9 @@ Instead of piecing together stale web snippets across portal tabs, Claude querie
 ### 1. Discover homes by physical brief + visual style
 
 - *"Find 3-bedroom houses for sale in Brunswick or Coburg, VIC under $1.4 million with at least 450 m² of land, rear access, and a bright renovated timber kitchen."*
+- *"Find 3-bedroom homes in Sydney's Eastern Suburbs within a 20-minute walk of the beach and a 10-minute walk of a primary school, with no pool."*
 - *"Show me mid-century brick houses for sale in Canberra with at least 600 m² of land and a pool or solar."*
-- *"Search pre-market 4-bedroom houses on corner blocks within 5 km of Manly NSW under $3.5 million."*
+- *"Search pre-market 4-bedroom houses on corner blocks within a 30-minute drive of Sydney CBD under $3.5 million."*
 
 ### 2. Compare shortlisted homes & uncover auction dates, price drops or sales history
 
@@ -37,8 +38,8 @@ Instead of piecing together stale web snippets across portal tabs, Claude querie
 
 ### 3. Compare suburbs & evaluate an area before buying or investing
 
-- *"Compare 5-year median house price growth, days on market, price-reduction share and months of supply across Marrickville, Dulwich Hill and Earlwood NSW."*
-- *"Describe the rental yield, median rent, bond turnover, household income and crime picture for Geelong vs. Ballarat."*
+- *"Compare 5-year median house price growth, days on market, absorption rate and months of supply across Marrickville, Dulwich Hill and Earlwood NSW."*
+- *"Describe the rental yield, median rent, household income and crime picture for Geelong vs. Ballarat."*
 
 ### 4. Turn research into live Addie briefs, alerts & weekly triage *(linked account)*
 
@@ -86,7 +87,7 @@ Public research tools work for guests and signed-in accounts. Account tools requ
 | `get_capabilities` | Lists the research features and source coverage available to your connection |
 | `resolve_location` | Turns a place name or postcode into an exact Australian geography |
 | `resolve_property` | Resolves a shared Addie property URL or Australian street address, including homes not currently listed |
-| `search_properties` | Searches listings with exact physical and price filters plus an optional visual description |
+| `search_properties` | Searches listings with exact physical, walking-distance proximity, address-level access, exclusion and price filters (plus typical-traffic travel-time boundaries when signed in) and an optional visual or combined photo-and-description query |
 | `get_properties` | Reads or compares up to eight properties in detail, including descriptions, sizes, floor plans, upcoming auction dates/venues, photos and agent contacts |
 | `get_property_history` | Lists dated sales, asking-price revisions, listing campaigns, withdrawals and rental events for a property |
 | `query_market` | Returns suburb and regional market, rental and inventory metrics with sample sizes and freshness |

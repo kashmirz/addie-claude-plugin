@@ -31,7 +31,9 @@ rules in the `australian-property-research` skill.
    readable and nothing further is charged).
 5. **Show the ranking.** Page through results with `cursor`. For each site give the rank, address and Addie link,
    zone, land area, the screening outcome, the estimated lots or dwellings, and the deciding controls with their
-   clauses. Say how many sites have caveats or unresolved requirements.
+   clauses. Say how many sites have caveats or unresolved requirements. The user can tap any ranked lot in the Addie
+   panel (or ask to inspect it via `get_development_site`) to visualise its parcel boundary, simplified roof outline
+   and setback measurements.
 6. **At the daily limit.** Quote `limitMessage`: how many sites were analysed, that the ranking covers only those,
    and when the allowance resets. Offer to continue the next day (`start_site_analysis` with `continueJob`) or
    to finish the search in Site Finder on addie.house.
