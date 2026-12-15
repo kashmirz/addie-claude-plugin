@@ -14,7 +14,9 @@ rules in the `australian-property-research` skill.
 1. **Pin the criteria.** You need a state, one to twenty places (suburbs, postcodes or councils, matched with
    `resolve_location`), and the development type: `subdivision`, `rear_dual_occupancy`, `duplex`, `townhouse` or
    `apartment`. Ask for anything missing. Keep every filter the user gave: land size, frontage, slope, facing,
-   overlays to include or exclude, listing status (for sale by default) and price.
+   overlays to include or exclude, listing status (`area.listingStatuses`: `["for_sale"]` by default; pass
+   `["pre_market"]` or `["for_sale", "pre_market"]` to screen pre-market listings, or `["off_market"]` for unlisted
+   parcels) and price.
 2. **Preview.** Call `preview_site_analysis` with `area` and `intent`. Nothing runs and nothing is charged.
    - `choose_zones`: show the returned `zonesInArea` and ask which zones to include.
    - `unresolved_locations`: ask which of the suggested place names the user means.
@@ -26,7 +28,7 @@ rules in the `australian-property-research` skill.
    they agree: call `start_site_analysis` with the `quote` and a new `requestId`. Reuse the same `requestId` if the
    call times out.
 4. **Follow or stop it.** Call `get_site_analysis` with the `job` and `waitSeconds` up to 8 while it runs; tell the
-   user it keeps running in their Site Finder on addie.house if they leave. If the user asks to stop an analysis
+   user it keeps running in Site Finder if they leave. If the user asks to stop an analysis
    started here, call `cancel_site_analysis` with the `job` and a new `requestId` (already-analysed sites stay
    readable and nothing further is charged).
 5. **Show the ranking.** Page through results with `cursor`. For each site give the rank, address and Addie link,
@@ -36,8 +38,8 @@ rules in the `australian-property-research` skill.
    and setback measurements.
 6. **At the daily limit.** Quote `limitMessage`: how many sites were analysed, that the ranking covers only those,
    and when the allowance resets. Offer to continue the next day (`start_site_analysis` with `continueJob`) or
-   to finish the search in Site Finder on addie.house.
-7. **Earlier work.** `list_site_work` also lists searches the user ran on addie.house or in the app; read their
+   to finish the search in Addie’s Site Finder.
+7. **Earlier work.** `list_site_work` also lists searches the user ran on the Addie website or in the app; read their
    rankings with `get_site_analysis`. Only analyses started here can be continued or cancelled here.
 8. **Reports.** For a site the user picks, use the `development-report` skill.
 

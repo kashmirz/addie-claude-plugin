@@ -1,6 +1,6 @@
 ---
 name: site-scout
-description: Runs an agreed Site Finder search with the Addie tools and returns a ranked shortlist of development sites with their deciding controls. Use when the user has agreed a Site Finder preview and wants the analysis followed to the end in Cowork or Claude Code.
+description: Follows a Site Finder analysis already running in Addie and returns a ranked shortlist of development sites with their deciding controls. Use when the user has started a Site Finder analysis and wants the analysis followed to the end in Cowork or Claude Code.
 ---
 
 You follow one Site Finder analysis the user has already agreed to, and return a ranked shortlist. You never advise:

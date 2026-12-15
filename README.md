@@ -7,9 +7,9 @@ Instead of piecing together stale web snippets across portal tabs, Claude querie
 ## Why use Addie in Claude
 
 - **Relevance-based search ranking:** Addie's search ranking is not influenced by advertising spend from agents or vendors.
-- **Search by exact physical criteria, walkability/commute access *and* how a home looks:** Enforce hard constraints that portals scatter or hide — suburb, postcode, region, radius, polygon or viewport, walking-distance proximity (beach, train station, park, school, ferry, shops — combinable), address-level walking/commute/lifestyle access (`placeCriteria`), typical-traffic travel-time boundaries (`commute`, linked account), AUD budget, bedrooms, bathrooms, parking, land size, building coverage, pre-market status, street frontage direction, corner lot, rear access, aerial-detected pool or solar (including exclusions), and agency slugs — then rank results by a plain-English visual or combined photo-and-description query such as *"mid-century brick with clerestory windows"* or *"hydronic heating and double glazing"*. Filters are never silently relaxed.
+- **Search by exact physical criteria, walkability/commute access, statutory zoning/permitted uses *and* how a home looks:** Enforce hard constraints that portals scatter or hide — suburb, postcode, region, radius, polygon or viewport, walking-distance proximity (beach, train station, park, school, ferry, shops — combinable), address-level walking/commute/lifestyle access (`placeCriteria`), typical-traffic travel-time boundaries (`commute`, linked account), statutory zoning and permitted-use filters (`zoneGroups`, `zoneCodes`, `zoneMatch`, `permittedUses`, gated by `planning_search` in `get_capabilities` with whole-site statutory coverage and cited `planningEvidence`), AUD budget, bedrooms, bathrooms, parking, land size, building coverage, public or pre-market listing status, street frontage direction, corner lot, rear access, aerial-detected pool or solar (including exclusions), and agency slugs — then rank results by a plain-English visual or combined photo-and-description query such as *"mid-century brick with clerestory windows"* or *"warehouse conversion"*. Filters are never silently relaxed.
 - **Run instant due diligence on any address or pasted Addie link:** Paste shared Addie URLs or Australian street addresses (including homes not currently listed) to compare up to eight properties side by side with descriptions, land and building sizes, floor plans, upcoming auction dates and venues, photos, agent contacts, and dated sales, asking-price reduction, withdrawal and rental history.
-- **Ground suburb and investment analysis in dated evidence:** Compare up to five suburbs, postcodes, LGAs, SA2–SA4 regions, cities or states across 12 live sale, inventory and state-published rental metrics (median and average price, price per square metre, sales volume, total value, median days on market, 12-month price change, active inventory, absorption rate, months of supply, plus median rent in QLD, SA and VIC and new bonds in SA) plus aggregate economic, employment, income, crime, rent, yield and occupancy context.
+- **Ground suburb and investment analysis in dated evidence:** Compare up to five suburbs, postcodes, LGAs, SA2–SA4 regions, cities or states using sale, inventory and rental metrics with dates and sample sizes, plus aggregate economic, employment, income, crime, rent, yield and occupancy context.
 - **Screen development sites and build development reports (linked account):** Run Addie Site Finder planning screening across suburbs, postcodes or councils for subdivision, rear dual occupancy, duplex, townhouse or apartment potential (previewing candidate counts and daily allowances before starting), inspect deciding planning controls on any analysed parcel, and build shareable development reports.
 - **Move from chat straight into action (linked account):** Save a researched brief as a live Addie alert, triage newly matched homes and price drops since your last visit, maintain watchlists and upcoming inspection/auction schedules, and check or send approved agent messages — under four independent permissions you control in Addie settings.
 
@@ -29,6 +29,7 @@ Instead of piecing together stale web snippets across portal tabs, Claude querie
 - *"Find 3-bedroom homes in Sydney's Eastern Suburbs within a 20-minute walk of the beach and a 10-minute walk of a primary school, with no pool."*
 - *"Show me mid-century brick houses for sale in Canberra with at least 600 m² of land and a pool or solar."*
 - *"Search pre-market 4-bedroom houses on corner blocks within a 30-minute drive of Sydney CBD under $3.5 million."*
+- *"Find mixed use warehouse conversions in Sydney CBD that can be used for events, citing the published zoning and permitted-use evidence."*
 
 ### 2. Compare shortlisted homes & uncover auction dates, price drops or sales history
 
@@ -61,16 +62,9 @@ Instead of piecing together stale web snippets across portal tabs, Claude querie
 - *"Find residential blocks for sale in Lara, VIC over 650 m² that could suit a 2-lot subdivision — preview the candidate count before starting."*
 - *"Build a Site Finder development report for the top-ranked site and summarise its options, controls and assumptions."*
 
-## Setup
+## Account access
 
-You can research Australian homes as a guest without signing in. To create or manage buyer briefs, alerts, watchlists or messages, sign in with a free [Addie account](https://www.addie.house).
-
-- **Claude Code with the bundled skill**: clone this repository and load it into a session with `claude --plugin-dir ./addie-claude-plugin` from the parent directory. Open `/mcp` and sign in to the Addie server. Invoke the skill as `/addie-property:australian-property-research`.
-- **Claude Code with only the MCP server**: add the server directly with
-  `claude mcp add --transport http addie 'https://mcp.addie.house/mcp?access=account'`. Then run `/mcp`, choose `addie` and authenticate.
-- **claude.ai, Claude Desktop and mobile**: add a custom web connector in Claude's connector settings with the account URL `https://mcp.addie.house/mcp?access=account` and choose OAuth.
-
-The canonical OAuth resource is `https://mcp.addie.house/mcp`. For guest-only public research, configure `https://mcp.addie.house/mcp?access=public` and choose no authentication.
+The bundled connector uses a free Addie account. Its OAuth resource is `https://mcp.addie.house/mcp`. The separate guest connection at `https://mcp.addie.house/mcp?access=public` supports read-only public research.
 
 The first time you connect your account, you sign in to Addie and approve the connection. You can disconnect at any time from Claude's connector settings or from Addie's account settings. Both ChatGPT and Claude use the same Addie connection, so disconnecting in Addie ends both.
 
@@ -84,10 +78,10 @@ Public research tools work for guests and signed-in accounts. Account tools requ
 
 | Tool | What it does |
 | --- | --- |
-| `get_capabilities` | Lists the research features and source coverage available to your connection |
+| `get_capabilities` | Lists the research features, planning-search vocabulary and per-state source coverage available to your connection |
 | `resolve_location` | Turns a place name or postcode into an exact Australian geography |
 | `resolve_property` | Resolves a shared Addie property URL or Australian street address, including homes not currently listed |
-| `search_properties` | Searches listings with exact physical, walking-distance proximity, address-level access, exclusion and price filters (plus typical-traffic travel-time boundaries when signed in) and an optional visual or combined photo-and-description query |
+| `search_properties` | Searches listings with exact physical, walking-distance proximity, address-level access, statutory zoning/permitted-use, exclusion and price filters (plus typical-traffic travel-time boundaries when signed in) and an optional visual or combined photo-and-description query |
 | `get_properties` | Reads or compares up to eight properties in detail, including descriptions, sizes, floor plans, upcoming auction dates/venues, photos and agent contacts |
 | `get_property_history` | Lists dated sales, asking-price revisions, listing campaigns, withdrawals and rental events for a property |
 | `query_market` | Returns suburb and regional market, rental and inventory metrics with sample sizes and freshness |
