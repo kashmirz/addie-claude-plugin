@@ -1,6 +1,6 @@
 ---
 name: find-development-sites
-description: Find and rank Australian sites with development potential using Addie's Site Finder — subdivision, rear dual occupancy, duplex, townhouse or apartment screening over suburbs, postcodes or councils with land, frontage, slope, overlay, listing and price filters. Use when the user asks where they could subdivide, build a duplex or townhouses, or which listed lots in an area suit a development.
+description: Use for every request to find, screen or rank Australian development sites, including residential lots for sale suitable for a two-lot subdivision, duplex, rear dual occupancy, townhouse or apartment. Covers Site Finder previews, zone codes, minimum lot area, frontage, slope, overlays, price and daily analysis limits. For an individual development report use development-report.
 ---
 
 # Find development sites
@@ -24,7 +24,11 @@ rules in the `australian-property-research` skill.
    - `not_covered`: say that Site Finder does not screen this development type there yet. That is not a finding that
      it is impossible.
 3. **Agree before starting.** Tell the user the number of candidate sites, how many new site analyses today's
-   allowance covers, that the largest lots are analysed first, and the planning rules' date. Start only after
+   allowance covers, that the largest lots are analysed first, and the planning rules' date.
+   Include this line in every preview, before asking for agreement. “Site Finder screens sites automatically.
+   A town planner can advise on the site. Screening does not provide planning advice or approval.”
+   Check the area, zone, lot size and listing filters against the quote. Do not infer extra conditions or
+   speculate about missing filters based on a high candidate count alone. Start only after
    they agree: call `start_site_analysis` with the `quote` and a new `requestId`. Reuse the same `requestId` if the
    call times out.
 4. **Follow or stop it.** Call `get_site_analysis` with the `job` and `waitSeconds` up to 8 while it runs; tell the

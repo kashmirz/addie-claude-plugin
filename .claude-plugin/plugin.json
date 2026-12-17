@@ -1,8 +1,8 @@
 {
   "name": "addie-property",
   "displayName": "Addie Property",
-  "version": "1.3.2",
-  "description": "Australian real estate and property search by exact physical filters, walking-distance proximity, address-level local access, statutory zoning and permitted uses, travel-time boundaries and visual or description style, floor plans, upcoming auctions and dated sales or price-drop history, cited suburb market data, Site Finder development screening and development reports, and synced Addie buyer briefs, alerts, watchlists, inspection schedules and agent messages. Search ranking is not influenced by advertising spend from agents or vendors.",
+  "version": "1.4.0",
+  "description": "Search Australian homes with Addie by price, walking time, commute, features and visual style. Compare floor plans, dated sales, price changes and suburb data. Check zoning and permitted uses where covered. Preview Site Finder development screening and reports. With a linked account and permission, save buyer briefs, manage alerts, review matches, plan inspections and prepare agent enquiries. Advertising spend does not affect ranking.",
   "author": {
     "name": "Addie Property",
     "email": "hello@addie.house",

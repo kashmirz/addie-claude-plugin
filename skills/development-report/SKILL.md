@@ -16,7 +16,8 @@ planning advice, a permit, a valuation or a feasibility study. Follow the genera
    `find-development-sites` skill. If it is `needs_refresh`, its assessment was withdrawn after a rule change and
    has no current outcome: offer to analyse it again before any report.
 2. **Check what it needs.** If `conversionRequired` is true, the report is a subdivision report: ask whether the
-   user wants one before building it.
+   user wants one before building it. Say explicitly that conversion is to subdivision, identify the original
+   assessment and explain that this is automated screening, not planning advice. Wait for the answer.
 3. **Build it only when asked.** Call `start_development_report` with the `siteRef`, a new `requestId` and
    `convertToSubdivision` when the user agreed. Tell the user how many reports remain today.
 4. **Wait for it.** Call `get_development_report` with the `report` and `waitSeconds` up to 8 until it is

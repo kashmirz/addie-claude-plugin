@@ -13,6 +13,10 @@ Instead of piecing together stale web snippets across portal tabs, Claude querie
 - **Screen development sites and build development reports (linked account):** Run Addie Site Finder planning screening across suburbs, postcodes or councils for subdivision, rear dual occupancy, duplex, townhouse or apartment potential (previewing candidate counts and daily allowances before starting), inspect deciding planning controls on any analysed parcel, and build shareable development reports.
 - **Move from chat straight into action (linked account):** Save a researched brief as a live Addie alert, triage newly matched homes and price drops since your last visit, maintain watchlists and upcoming inspection/auction schedules, and check or send approved agent messages — under four independent permissions you control in Addie settings.
 
+## Get started
+
+Choose `get-started` or ask “What can Addie help me do?”. Connect Addie in the plugin’s Connectors tab for live results. You can also start directly with an address, a hard limit or a visual brief. With briefs permission, “Show changes over the past week” uses dated matches without opening a review visit. A full queue review records a visit after agreement. Saving a draft leaves alerts off.
+
 ## What's included
 
 - **Addie MCP connector**: `https://mcp.addie.house/mcp?access=account`, a remote MCP server using Streamable HTTP. In claude.ai and Claude Desktop, search, comparison, history, market and Site Finder results open in an interactive Addie panel with verified listing photos, a map and Site Finder parcel boundary views where licensed.
