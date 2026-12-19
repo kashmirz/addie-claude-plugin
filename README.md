@@ -148,6 +148,7 @@ Public research tools work for guests and signed-in accounts. Account tools requ
 
 | Tool | What it does |
 | --- | --- |
+| `request_inbox_access` | Open an Addie permission review for inbox access |
 | `list_conversations` | List Addie conversations and recent message previews |
 | `read_conversation` | Read the newest page of a selected conversation, then use the cursor for older messages |
 | `update_conversation` | Mark an owned conversation read, change mute settings, archive or restore it |
