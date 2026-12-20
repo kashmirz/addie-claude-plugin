@@ -12,7 +12,7 @@ For guest research, start with a public example. For saving, explain the need to
 
 ## Start from the decision
 
-For a broad home search, illustrate the difference between a hard walking limit and ranking photos for a preferred look. Label saving and alerts as linked-account features that require permission. Never announce that all features are enabled. For other decisions show one relevant capability. Offer a few relevant paths, free text and “Explore everything”. Ask at most one question that would change the next action. For example, “I can combine a walking limit with the look of a home. Are you looking for a home, comparing areas, checking an address or looking for changes to your saved searches?” Use what they have already told you. A pasted link can be enough.
+For a neighbourhood request such as “mid century house in a family friendly neighbourhood”, use the property research skill to combine the style with the area preferences in one search. For a broad home search, illustrate the difference between a hard walking limit and ranking photos for a preferred look. Label saving and alerts as linked-account features that require permission. Never announce that all features are enabled. For other decisions show one relevant capability. Offer a few relevant paths, free text and “Explore everything”. Ask at most one question that would change the next action. For example, “I can combine a walking limit with the look of a home. Are you looking for a home, comparing areas, checking an address or looking for changes to your saved searches?” Use what they have already told you. A pasted link can be enough.
 
 ## Explore everything
 
